@@ -1,172 +1,302 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Catatan Pengeluaran Rumah</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<title>Catatan Rumah Tangga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#eef3f1;--surface:#ffffff;--ink:#12312b;--muted:#5b7068;--accent:#0f766e;--accent-ink:#ffffff;--warn:#c2410c;--line:#d5e0dc;--track:#dbe7e3;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a18;--surface:#152622;--ink:#e6f1ee;--muted:#93aaa3;--accent:#4fd1c0;--accent-ink:#06201c;--warn:#fb923c;--line:#26403a;--track:#223934;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1a18;--surface:#152622;--ink:#e6f1ee;--muted:#93aaa3;--accent:#4fd1c0;--accent-ink:#06201c;--warn:#fb923c;--line:#26403a;--track:#22393e;color-scheme:dark}
+:root{--bg:#F2F6F4;--card:#fff;--ink:#16231F;--mute:#5B6C66;--pri:#1E5A4C;--priT:#DCEBE5;--line:#D3DED9;--bad:#B3261E;--warn:#B7791F;--ok:#2E7D4F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1715;--card:#17231F;--ink:#E6EFEB;--mute:#93A59E;--pri:#6FC2A8;--priT:#21392F;--line:#2A3B36;--bad:#F0847C;--warn:#E3B258;--ok:#6FC28E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1715;--card:#17231F;--ink:#E6EFEB;--mute:#93A59E;--pri:#6FC2A8;--priT:#21392F;--line:#2A3B36;--bad:#F0847C;--warn:#E3B258;--ok:#6FC28E;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
-h1,h2,.big{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-h1{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
-input,select,button{font:inherit;color:inherit}
-input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:44px}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-label{display:block;font-size:.875rem;color:var(--muted);margin-bottom:4px}
-.month{display:flex;gap:8px;align-items:center}
-.month input{width:auto}
-.hero{background:var(--ink);color:var(--bg);border-radius:20px;padding:24px 22px;margin-bottom:16px}
-.hero .lbl{font-size:.9rem;opacity:.75}
-.hero .big{font-size:clamp(2rem,7vw,3.4rem);font-weight:800;line-height:1.1;margin:4px 0 14px;letter-spacing:-.02em}
-.hero .big.over{color:#fdba74}
-.tank{height:22px;border-radius:11px;background:rgba(255,255,255,.18);overflow:hidden;display:flex}
-.tank span{display:block;height:100%;transition:width .35s ease}
-.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:.9rem;opacity:.9}
-.grid{display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:860px){.grid{grid-template-columns:340px 1fr;align-items:start}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h2{font-size:1.1rem;margin-bottom:12px}
-.stack{display:grid;gap:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:0;border-radius:8px;padding:11px 16px;min-height:44px;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.small{min-height:36px;padding:6px 12px;font-size:.875rem}
-.cat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:10px;font-size:.95rem}
-.cat .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
-.cat .bar i{display:block;height:100%;border-radius:4px}
-.cat b{font-weight:600}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.right{display:grid;gap:16px}
-ul{list-style:none;margin:0;padding:0}
-li.item{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-li.item:last-child{border-bottom:0}
-.dt{font-size:.85rem;color:var(--muted);min-width:48px}
-.nm small{display:block;color:var(--muted)}
-.amt{font-weight:600;font-variant-numeric:tabular-nums}
-.del{background:none;border:0;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px;border-radius:8px;font-size:1.1rem}
-.del:hover{color:var(--warn)}
-.empty{color:var(--muted);padding:12px 0}
-.filter{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-.filter select{width:auto}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:0;font-weight:800}
+h2{font-size:17px;margin:0 0 10px;font-weight:700}
+h3{font-size:15px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;overflow-x:auto}
+nav button{flex:1;white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+button.on,button.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+:root[data-theme="dark"] button.on,:root[data-theme="dark"] button.p{color:#0F1715}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.on,:root:not([data-theme="light"]) button.p{color:#0F1715}}
+button.x{padding:3px 9px;font-size:13px;color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.hero{background:var(--pri);color:#fff;border-color:var(--pri)}
+:root[data-theme="dark"] .hero{color:#0F1715}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{color:#0F1715}}
+.big{font-size:34px;font-weight:800;line-height:1.1;margin:2px 0 8px}
+.bar{height:9px;background:var(--priT);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.hero .bar{background:rgba(255,255,255,.28)}.hero .bar i{background:#fff}
+:root[data-theme="dark"] .hero .bar{background:rgba(0,0,0,.25)}:root[data-theme="dark"] .hero .bar i{background:#0F1715}
+.bar.over i{background:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid .w{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:54px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;grid-column:1/-1}
+legend{font-size:13px;color:var(--mute);font-weight:600;padding:0 6px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.m{color:var(--mute);font-size:13px}
+.r{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--priT);color:var(--pri);font-weight:600;margin-right:4px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.cat{margin:10px 0}.cat .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.empty{color:var(--mute);padding:8px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.big{font-size:29px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Catatan Pengeluaran Rumah</h1>
-    <div class="month"><label for="bulan" style="margin:0">Bulan</label><input type="month" id="bulan"></div>
-  </header>
-
-  <section class="hero" aria-live="polite">
-    <div class="lbl" id="heroLabel">Sisa anggaran bulan ini</div>
-    <div class="big" id="sisa">Rp 0</div>
-    <div class="tank" id="tank" role="img" aria-label="Bagan pemakaian anggaran"></div>
-    <div class="row"><span id="terpakai">Terpakai Rp 0</span><span id="anggaranTxt">Anggaran Rp 0</span></div>
-  </section>
-
-  <div class="grid">
-    <div class="stack">
-      <section class="card">
-        <h2>Catat pengeluaran</h2>
-        <div class="stack" id="form">
-          <div class="two">
-            <div><label for="tgl">Tanggal</label><input type="date" id="tgl"></div>
-            <div><label for="jml">Jumlah (Rp)</label><input type="text" inputmode="numeric" id="jml" placeholder="50.000"></div>
-          </div>
-          <div><label for="kat">Kategori</label><select id="kat"></select></div>
-          <div><label for="cat">Catatan</label><input type="text" id="cat" placeholder="Contoh: beras 5 kg" maxlength="80"></div>
-          <button class="btn" id="simpan">Simpan pengeluaran</button>
-          <div id="pesan" class="empty" style="padding:0" role="status"></div>
-        </div>
-      </section>
-      <section class="card">
-        <h2>Anggaran bulan ini</h2>
-        <div class="stack">
-          <div><label for="ang">Total anggaran (Rp)</label><input type="text" inputmode="numeric" id="ang" placeholder="5.000.000"></div>
-          <button class="btn ghost" id="simpanAng">Simpan anggaran</button>
-        </div>
-      </section>
-    </div>
-
-    <div class="right">
-      <section class="card">
-        <h2>Per kategori</h2>
-        <div id="kategori"></div>
-      </section>
-      <section class="card">
-        <div class="filter">
-          <h2 style="margin:0">Riwayat</h2>
-          <select id="filterKat" aria-label="Filter kategori"></select>
-        </div>
-        <ul id="daftar"></ul>
-      </section>
-    </div>
-  </div>
+<main>
+<div class="top">
+  <h1>Catatan Rumah Tangga</h1>
+  <label style="flex-direction:row;align-items:center;gap:8px">Bulan <input type="month" id="month" style="width:auto"></label>
 </div>
+<nav>
+  <button data-tab="sum" class="on">Ringkasan</button>
+  <button data-tab="exp">Pengeluaran</button>
+  <button data-tab="sav">Tabungan</button>
+  <button data-tab="plan">Rencana</button>
+</nav>
 
+<section id="sum" class="on">
+  <div class="card hero">
+    <div>Sisa anggaran bulan ini</div>
+    <div class="big" id="s-left">Rp 0</div>
+    <div class="bar"><i id="s-bar" style="width:0"></i></div>
+    <div id="s-line" style="margin-top:8px;font-size:14px"></div>
+  </div>
+  <div class="card"><h2>Per kategori</h2><div id="s-cats"></div></div>
+  <div class="card"><h2>Rincian pengeluaran</h2><div id="s-split" class="m"></div></div>
+  <div class="card"><h2>Tabungan</h2><div id="s-sav"></div></div>
+  <div class="card"><h2>Rencana</h2><div id="s-plan"></div></div>
+</section>
+
+<section id="exp">
+  <div class="card">
+    <h2>Catat pengeluaran</h2>
+    <form id="fe" class="grid">
+      <label>Tanggal<input type="date" name="date" required></label>
+      <label>Jumlah (Rp)<input type="number" name="amount" min="1" inputmode="numeric" required></label>
+      <label>Kategori<select name="cat" id="e-cat"></select></label>
+      <label>Sub-kategori<input name="sub" id="e-sub" list="subs" placeholder="mis. Belanja dapur"><datalist id="subs"></datalist></label>
+      <label>Metode bayar<select name="pay" id="e-pay"></select></label>
+      <label>Jenis<select name="type"><option>Variabel</option><option>Tetap</option><option>Tak terduga</option></select></label>
+      <label>Dibayar oleh<input name="who" placeholder="mis. Suami / Istri"></label>
+      <label>Tempat / toko<input name="place" placeholder="mis. Indomaret"></label>
+      <label class="w">Catatan<textarea name="note"></textarea></label>
+      <button class="p w">Simpan pengeluaran</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Anggaran bulan ini</h2>
+    <form id="fbud" class="grid">
+      <label class="w">Total anggaran (Rp)<input type="number" name="total" min="0" inputmode="numeric"></label>
+      <fieldset><legend>Anggaran per kategori (opsional)</legend><div class="grid" id="b-cats"></div></fieldset>
+      <button class="p w">Simpan anggaran</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Riwayat</h2>
+    <label style="margin-bottom:8px">Filter kategori<select id="e-filter"></select></label>
+    <div id="e-list"></div>
+  </div>
+</section>
+
+<section id="sav">
+  <div class="card">
+    <h2>Target tabungan baru</h2>
+    <form id="fg" class="grid">
+      <label class="w">Nama target<input name="name" placeholder="mis. Dana darurat" required></label>
+      <label>Jumlah target (Rp)<input type="number" name="target" min="1" required></label>
+      <label>Tenggat<input type="date" name="deadline"></label>
+      <label class="w">Catatan<textarea name="note"></textarea></label>
+      <button class="p w">Simpan target</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Setor atau tarik tabungan</h2>
+    <form id="fd" class="grid">
+      <label>Target<select name="goal" id="d-goal" required></select></label>
+      <label>Jenis<select name="kind"><option>Setor</option><option>Tarik</option></select></label>
+      <label>Tanggal<input type="date" name="date" required></label>
+      <label>Jumlah (Rp)<input type="number" name="amount" min="1" required></label>
+      <label>Sumber / tempat<input name="src" placeholder="mis. Gaji, bank, emas"></label>
+      <label>Catatan<input name="note"></label>
+      <button class="p w">Simpan</button>
+    </form>
+  </div>
+  <div class="card"><h2>Target saya</h2><div id="g-list"></div></div>
+  <div class="card"><h2>Riwayat setoran</h2><div id="d-list"></div></div>
+</section>
+
+<section id="plan">
+  <div class="card">
+    <h2>Rencana liburan</h2>
+    <form id="ft" class="grid">
+      <label>Tujuan<input name="dest" required></label>
+      <label>Status<select name="status"><option>Ide</option><option>Direncanakan</option><option>Sudah dipesan</option><option>Selesai</option></select></label>
+      <label>Berangkat<input type="date" name="start"></label>
+      <label>Pulang<input type="date" name="end"></label>
+      <label>Jumlah orang<input type="number" name="people" min="1" value="2"></label>
+      <label>Ambil dari tabungan<select name="goal" class="goalsel"></select></label>
+      <fieldset><legend>Perkiraan biaya (Rp)</legend><div class="grid">
+        <label>Transportasi<input type="number" name="transport" min="0"></label>
+        <label>Penginapan<input type="number" name="hotel" min="0"></label>
+        <label>Makan<input type="number" name="food" min="0"></label>
+        <label>Tiket / aktivitas<input type="number" name="act" min="0"></label>
+        <label class="w">Oleh-oleh & lainnya<input type="number" name="other" min="0"></label>
+      </div></fieldset>
+      <label class="w">Catatan<textarea name="note"></textarea></label>
+      <button class="p w">Simpan rencana liburan</button>
+    </form>
+    <div id="t-list" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Rencana beli</h2>
+    <form id="fb" class="grid">
+      <label>Barang<input name="name" required></label>
+      <label>Perkiraan harga (Rp)<input type="number" name="price" min="0" required></label>
+      <label>Prioritas<select name="prio"><option>Tinggi</option><option selected>Sedang</option><option>Rendah</option></select></label>
+      <label>Target beli<input type="date" name="date"></label>
+      <label>Toko / link<input name="store"></label>
+      <label>Ambil dari tabungan<select name="goal" class="goalsel"></select></label>
+      <label class="w">Catatan<textarea name="note"></textarea></label>
+      <button class="p w">Simpan rencana beli</button>
+    </form>
+    <div id="b-list" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<div class="card tools">
+  <button id="exp-json">Cadangkan data</button>
+  <button id="imp-btn">Pulihkan data</button>
+  <input type="file" id="imp" accept="application/json" hidden>
+</div>
+</main>
 <script>
-const CATS=[["Makanan","#0f766e"],["Belanja dapur","#65a30d"],["Transportasi","#2563eb"],["Tagihan","#7c3aed"],["Kesehatan","#e11d48"],["Pendidikan","#0891b2"],["Hiburan","#d97706"],["Lainnya","#64748b"]];
-const KEY="pengeluaran-rumah-v1";
-let state={items:[],budgets:{}};
-try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.items))state={items:p.items,budgets:p.budgets||{}}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-const $=id=>document.getElementById(id);
-const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
-const parse=s=>parseInt(String(s).replace(/\D/g,""),10)||0;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const color=n=>(CATS.find(c=>c[0]===n)||CATS[7])[1];
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-$("bulan").value=today().slice(0,7);$("tgl").value=today();
-$("kat").innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join("");
-$("filterKat").innerHTML='<option value="">Semua kategori</option>'+CATS.map(c=>`<option>${c[0]}</option>`).join("");
-["jml","ang"].forEach(id=>$(id).addEventListener("input",e=>{const v=parse(e.target.value);e.target.value=v?v.toLocaleString("id-ID"):""}));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const K='rt_v2',CATS={'Makanan':['Belanja dapur','Makan di luar','Jajan'],'Transportasi':['BBM','Parkir & tol','Ojek online','Servis kendaraan'],'Tagihan':['Listrik','Air','Internet','Pulsa & kuota'],'Rumah':['Sewa / cicilan','Perawatan','Perabot'],'Kesehatan':['Obat','Dokter','Asuransi'],'Anak & pendidikan':['Sekolah','Les','Perlengkapan'],'Hiburan':['Streaming','Rekreasi'],'Sosial & ibadah':['Zakat / sedekah','Hadiah','Acara'],'Lainnya':[]};
+const PAY=['Tunai','Transfer','QRIS','Kartu debit','Kartu kredit','E-wallet'];
+const NUM=['amount','target','price','transport','hotel','food','act','other','people','total'];
+let S;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+S=S||{budget:{},exp:[],goals:[],dep:[],trips:[],buys:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp '+Math.round(n||0).toLocaleString('id-ID');
+const sum=(a,f)=>a.reduce((t,x)=>t+(+(typeof f==='function'?f(x):x[f])||0),0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date().toISOString().slice(0,10);
+const dt=d=>d?new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'';
+const cur=()=>$('#month').value;
+const opt=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${e(x)}</option>`).join('');
+const bar=(v,max)=>`<div class="bar${v>max&&max>0?' over':''}"><i style="width:${max>0?Math.min(100,v/max*100):0}%"></i></div>`;
+const saved=id=>sum(S.dep.filter(d=>d.goal===id),d=>d.kind==='Tarik'?-d.amount:d.amount);
+const goalName=id=>(S.goals.find(g=>g.id===id)||{}).name||'';
 
-function render(){
-  const m=$("bulan").value||today().slice(0,7);
-  const items=state.items.filter(i=>i.tgl.startsWith(m)).sort((a,b)=>b.tgl.localeCompare(a.tgl)||b.id-a.id);
-  const total=items.reduce((s,i)=>s+i.jml,0);
-  const bud=state.budgets[m]||0;
-  const sisa=bud-total;
-  const big=$("sisa");
-  if(bud){
-    big.textContent=rp(Math.abs(sisa));big.className="big"+(sisa<0?" over":"");
-    $("heroLabel").textContent=sisa<0?"Melebihi anggaran":"Sisa anggaran bulan ini";
-  }else{big.textContent=rp(total);big.className="big";$("heroLabel").textContent="Total pengeluaran bulan ini (anggaran belum diatur)"}
-  $("terpakai").textContent="Terpakai "+rp(total);
-  $("anggaranTxt").textContent=bud?"Anggaran "+rp(bud):"Atur anggaran di kolom kiri";
-  const base=bud||total||1;
-  const by={};items.forEach(i=>by[i.kat]=(by[i.kat]||0)+i.jml);
-  const order=CATS.map(c=>c[0]).filter(n=>by[n]).sort((a,b)=>by[b]-by[a]);
-  $("tank").innerHTML=order.map(n=>`<span style="width:${Math.min(100,by[n]/base*100)}%;background:${color(n)}" title="${esc(n)}"></span>`).join("");
-  $("ang").value=bud?bud.toLocaleString("id-ID"):"";
-  $("kategori").innerHTML=order.length?order.map(n=>`<div class="cat"><span><span class="dot" style="background:${color(n)}"></span>${esc(n)}</span><b>${rp(by[n])}</b><div class="bar"><i style="width:${by[n]/total*100}%;background:${color(n)}"></i></div></div>`).join(""):'<div class="empty">Belum ada pengeluaran di bulan ini.</div>';
-  const f=$("filterKat").value;
-  const shown=f?items.filter(i=>i.kat===f):items;
-  $("daftar").innerHTML=shown.length?shown.map(i=>`<li class="item"><span class="dt">${i.tgl.slice(8)}/${i.tgl.slice(5,7)}</span><span class="nm">${esc(i.cat||i.kat)}<small><span class="dot" style="background:${color(i.kat)}"></span>${esc(i.kat)}</small></span><span class="amt">${rp(i.jml)}</span><button class="del" data-id="${i.id}" aria-label="Hapus pengeluaran">✕</button></li>`).join(""):'<li class="empty">Tidak ada catatan. Tambahkan pengeluaran pertama Anda di form.</li>';
+function budget(){const b=S.budget[cur()]||{total:0,cats:{}};const cs=sum(Object.values(b.cats||{}),x=>x);return{total:b.total||cs,cats:b.cats||{}}}
+function monthExp(){return S.exp.filter(x=>x.date.slice(0,7)===cur()).sort((a,b)=>b.date.localeCompare(a.date))}
+
+function rSum(){
+  const es=monthExp(),used=sum(es,'amount'),b=budget(),left=b.total-used;
+  $('#s-left').textContent=rp(left);$('#s-left').style.opacity=left<0?.85:1;
+  $('#s-bar').style.width=(b.total>0?Math.min(100,used/b.total*100):0)+'%';
+  $('#s-line').textContent=`Terpakai ${rp(used)} dari anggaran ${rp(b.total)}`+(left<0?' (melebihi anggaran)':'');
+  const rows=Object.keys(CATS).map(c=>({c,u:sum(es.filter(x=>x.cat===c),'amount'),b:+b.cats[c]||0})).filter(r=>r.u||r.b);
+  $('#s-cats').innerHTML=rows.length?rows.map(r=>`<div class="cat"><div class="t"><span>${e(r.c)}</span><span class="${r.b&&r.u>r.b?'bad':''}">${rp(r.u)}${r.b?' / '+rp(r.b):''}</span></div>${bar(r.u,r.b||used)}</div>`).join(''):'<div class="empty">Belum ada pengeluaran bulan ini.</div>';
+  const grp=k=>{const m={};es.forEach(x=>m[x[k]||'-']=(m[x[k]||'-']||0)+x.amount);return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`${e(n)}: ${rp(v)}`).join(' &nbsp;|&nbsp; ')||'-'};
+  $('#s-split').innerHTML=es.length?`<p><b>Jenis</b><br>${grp('type')}</p><p><b>Metode bayar</b><br>${grp('pay')}</p><p style="margin:0"><b>Rata-rata per hari</b><br>${rp(used/Math.max(1,new Date().getDate()))}</p>`:'<div class="empty">Belum ada data.</div>';
+  const tot=sum(S.goals,g=>saved(g.id));
+  $('#s-sav').innerHTML=S.goals.length?`<p class="m" style="margin-top:0">Total tabungan: <b>${rp(tot)}</b></p>`+S.goals.map(g=>`<div class="cat"><div class="t"><span>${e(g.name)}</span><span>${Math.round(saved(g.id)/g.target*100)}%</span></div>${bar(saved(g.id),g.target)}</div>`).join(''):'<div class="empty">Belum ada target tabungan.</div>';
+  const tr=S.trips.filter(t=>t.status!=='Selesai'),by=S.buys.filter(x=>x.status!=='Sudah dibeli');
+  $('#s-plan').innerHTML=(tr.length||by.length)?`<div>Liburan aktif: <b>${tr.length}</b> (${rp(sum(tr,tripTotal))})</div><div>Barang yang direncanakan: <b>${by.length}</b> (${rp(sum(by,'price'))})</div>`:'<div class="empty">Belum ada rencana liburan atau pembelian.</div>';
 }
-$("simpan").onclick=()=>{
-  const jml=parse($("jml").value),tgl=$("tgl").value;
-  if(!tgl||!jml){$("pesan").textContent="Isi tanggal dan jumlah lebih dari 0.";return}
-  state.items.push({id:Date.now(),tgl,jml,kat:$("kat").value,cat:$("cat").value.trim()});
-  save();$("jml").value="";$("cat").value="";$("pesan").textContent="Tersimpan.";
-  $("bulan").value=tgl.slice(0,7);render();
-};
-$("simpanAng").onclick=()=>{const m=$("bulan").value;const v=parse($("ang").value);if(v)state.budgets[m]=v;else delete state.budgets[m];save();render()};
-$("daftar").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;state.items=state.items.filter(i=>String(i.id)!==b.dataset.id);save();render()});
-$("bulan").onchange=render;$("filterKat").onchange=render;
-render();
+
+function rExp(){
+  const f=$('#e-filter').value,es=monthExp().filter(x=>!f||x.cat===f);
+  $('#e-list').innerHTML=es.length?es.map(x=>`<div class="row"><div><b>${e(x.cat)}</b>${x.sub?' <span class="m">/ '+e(x.sub)+'</span>':''}<div class="m">${dt(x.date)}</div><div><span class="tag">${e(x.pay)}</span><span class="tag">${e(x.type)}</span>${x.who?`<span class="tag">${e(x.who)}</span>`:''}</div>${x.place?`<div class="m">${e(x.place)}</div>`:''}${x.note?`<div class="m">${e(x.note)}</div>`:''}</div><div class="r"><b>${rp(x.amount)}</b><br><button class="x" data-del="exp:${x.id}">Hapus</button></div></div>`).join(''):'<div class="empty">Tidak ada pengeluaran.</div>';
+}
+
+function rBud(){
+  const b=budget(),raw=S.budget[cur()]||{};
+  $('#fbud [name=total]').value=raw.total||'';
+  $('#b-cats').innerHTML=Object.keys(CATS).map(c=>`<label>${e(c)}<input type="number" min="0" data-c="${e(c)}" value="${b.cats[c]||''}"></label>`).join('');
+}
+
+function rSav(){
+  const gs=S.goals;
+  $('#d-goal').innerHTML=gs.length?gs.map(g=>`<option value="${g.id}">${e(g.name)}</option>`).join(''):'<option value="">Buat target dulu</option>';
+  $$('.goalsel').forEach(s=>{const v=s.value;s.innerHTML='<option value="">Tidak dikaitkan</option>'+gs.map(g=>`<option value="${g.id}">${e(g.name)}</option>`).join('');s.value=v});
+  $('#g-list').innerHTML=gs.length?gs.map(g=>{
+    const s=saved(g.id),kurang=Math.max(0,g.target-s);let need='';
+    if(g.deadline&&kurang>0){const mo=Math.max(1,Math.ceil((new Date(g.deadline)-new Date())/2629800000));need=`<div class="m">Perlu menabung ${rp(kurang/mo)} per bulan (${mo} bulan lagi)</div>`}
+    return `<div class="cat"><div class="t"><b>${e(g.name)}</b><span>${rp(s)} / ${rp(g.target)}</span></div>${bar(s,g.target)}<div class="m">${s>=g.target?'<span class="ok">Tercapai</span>':'Kurang '+rp(kurang)}${g.deadline?' | tenggat '+dt(g.deadline):''}</div>${need}${g.note?`<div class="m">${e(g.note)}</div>`:''}<button class="x" data-del="goals:${g.id}">Hapus target</button></div>`}).join(''):'<div class="empty">Belum ada target tabungan.</div>';
+  const ds=[...S.dep].sort((a,b)=>b.date.localeCompare(a.date));
+  $('#d-list').innerHTML=ds.length?ds.map(d=>`<div class="row"><div><b>${e(goalName(d.goal))}</b><div class="m">${dt(d.date)}${d.src?' | '+e(d.src):''}</div>${d.note?`<div class="m">${e(d.note)}</div>`:''}</div><div class="r"><b class="${d.kind==='Tarik'?'bad':'ok'}">${d.kind==='Tarik'?'-':'+'}${rp(d.amount)}</b><br><button class="x" data-del="dep:${d.id}">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada setoran.</div>';
+}
+
+const tripTotal=t=>sum([t.transport,t.hotel,t.food,t.act,t.other],x=>x);
+function rPlan(){
+  $('#t-list').innerHTML=S.trips.length?S.trips.map(t=>{
+    const tot=tripTotal(t),n=t.start&&t.end?Math.max(1,Math.round((new Date(t.end)-new Date(t.start))/864e5)):0,s=t.goal?saved(t.goal):0;
+    return `<div class="row"><div style="flex:1"><b>${e(t.dest)}</b> <span class="tag">${e(t.status)}</span><div class="m">${t.start?dt(t.start)+(t.end?' - '+dt(t.end):''):'Tanggal belum ditentukan'}${n?' ('+n+' malam)':''} | ${t.people||1} orang</div><div class="m">Transport ${rp(t.transport)} | Inap ${rp(t.hotel)} | Makan ${rp(t.food)} | Aktivitas ${rp(t.act)} | Lainnya ${rp(t.other)}</div>${t.goal?`<div class="m" style="margin-top:6px">Tabungan "${e(goalName(t.goal))}": ${rp(s)} dari ${rp(tot)}</div>${bar(s,tot)}`:''}${t.note?`<div class="m">${e(t.note)}</div>`:''}</div><div class="r"><b>${rp(tot)}</b><div class="m">${rp(tot/(t.people||1))}/orang</div><button class="x" data-del="trips:${t.id}">Hapus</button></div></div>`}).join(''):'<div class="empty">Belum ada rencana liburan.</div>';
+  const pr={Tinggi:0,Sedang:1,Rendah:2},bs=[...S.buys].sort((a,b)=>(a.status==='Sudah dibeli')-(b.status==='Sudah dibeli')||pr[a.prio]-pr[b.prio]);
+  $('#b-list').innerHTML=bs.length?bs.map(x=>{const done=x.status==='Sudah dibeli',s=x.goal?saved(x.goal):0;
+    return `<div class="row"><div style="flex:1"><b${done?' style="text-decoration:line-through"':''}>${e(x.name)}</b> <span class="tag">${e(x.prio)}</span><span class="tag">${e(x.status)}</span><div class="m">${x.date?'Target '+dt(x.date):''}${x.store?' | '+e(x.store):''}</div>${x.goal?`<div class="m">Tabungan "${e(goalName(x.goal))}": ${rp(s)} dari ${rp(x.price)}</div>${bar(s,x.price)}`:''}${x.note?`<div class="m">${e(x.note)}</div>`:''}</div><div class="r"><b>${rp(x.price)}</b><br>${done?'':`<button data-buy="${x.id}">Sudah dibeli</button> `}<button class="x" data-del="buys:${x.id}">Hapus</button></div></div>`}).join(''):'<div class="empty">Belum ada rencana beli.</div>';
+}
+
+const all=()=>{rSum();rExp();rBud();rSav();rPlan()};
+
+// init
+$('#month').value=today().slice(0,7);
+$('#e-cat').innerHTML=opt(Object.keys(CATS));
+$('#e-pay').innerHTML=opt(PAY);
+$('#e-filter').innerHTML='<option value="">Semua kategori</option>'+opt(Object.keys(CATS));
+const subs=()=>$('#subs').innerHTML=CATS[$('#e-cat').value].map(s=>`<option value="${e(s)}">`).join('');
+$('#e-cat').onchange=subs;subs();
+$$('input[type=date]').forEach(i=>i.value=today());
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab))});
+$('#month').onchange=all;$('#e-filter').onchange=rExp;
+
+function form(id,coll,extra){
+  $(id).onsubmit=ev=>{ev.preventDefault();const o={id:uid()};
+    new FormData(ev.target).forEach((v,k)=>o[k]=NUM.includes(k)?(+v||0):v);
+    if(extra&&extra(o)===false)return;
+    S[coll].push(o);save();ev.target.reset();$$('input[type=date]').forEach(i=>{if(!i.name.match(/start|end|deadline/)||false)i.value=today()});
+    if(id==='#fe')subs();all()};
+}
+form('#fe','exp');
+form('#fg','goals');
+form('#fd','dep',o=>{if(!o.goal){alert('Buat target tabungan dulu.');return false}});
+form('#ft','trips');
+form('#fb','buys',o=>{o.status='Rencana'});
+$('#fbud').onsubmit=ev=>{ev.preventDefault();const cats={};$$('#b-cats input').forEach(i=>{if(+i.value>0)cats[i.dataset.c]=+i.value});
+  S.budget[cur()]={total:+ev.target.total.value||0,cats};save();all()};
+
+document.addEventListener('click',ev=>{
+  const d=ev.target.dataset.del,b=ev.target.dataset.buy;
+  if(d){const[c,id]=d.split(':');if(!confirm('Hapus data ini?'))return;
+    S[c]=S[c].filter(x=>x.id!==id);if(c==='goals')S.dep=S.dep.filter(x=>x.goal!==id);save();all()}
+  if(b){const x=S.buys.find(y=>y.id===b);if(x){x.status='Sudah dibeli';save();all()}}
+});
+
+$('#exp-json').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='catatan-rumah-tangga.json';a.click()};
+$('#imp-btn').onclick=()=>$('#imp').click();
+$('#imp').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.exp)throw 0;S=Object.assign({budget:{},exp:[],goals:[],dep:[],trips:[],buys:[]},j);save();all()}catch(x){alert('File cadangan tidak valid.')}};r.readAsText(f)};
+all();
 </script>
 </body>
 </html>
